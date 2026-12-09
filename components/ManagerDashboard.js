@@ -55,7 +55,7 @@ export default function ManagerDashboard({ user }) {
       return l && average(l) < 3;
     }).length;
     return { done, prevAvg, attention };
-  }, [employees, reviews]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [employees, reviews]);
 
   const visible = employees.filter((e) => {
     if (search && !`${e.full_name} ${e.title} ${e.department}`.toLowerCase().includes(search.toLowerCase())) return false;

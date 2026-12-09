@@ -30,7 +30,6 @@ const SCHEMA = S.obj({
   actions: S.arr(S.obj({ area: S.str(), action: S.str() })),
 });
 
-// GET ?employeeId= — managers can ask about anyone, employees only about themselves.
 export async function GET(req) {
   const { session, response } = await requireUser();
   if (response) return response;
@@ -50,7 +49,6 @@ export async function GET(req) {
     if (!reviews.length) return json({ empty: true });
 
     const stats = trendStats(reviews);
-    // Same reviews => same summary: reuse the cached one instead of calling the AI again.
     const signature = reviews.map((r) => `${r.id}:${r.updated_at}`).join('|');
 
     if (!refresh) {

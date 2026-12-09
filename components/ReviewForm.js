@@ -11,19 +11,18 @@ const EMPTY = { output_quality: 0, attendance: 0, teamwork: 0 };
 export default function ReviewForm({ employee, month, onMonthChange, existing, onSaved }) {
   const [scores, setScores] = useState(EMPTY);
   const [comment, setComment] = useState('');
-  const [check, setCheck] = useState(null); // AI coach result
-  const [checkedKey, setCheckedKey] = useState(''); // what the result was computed for
+  const [check, setCheck] = useState(null);
+  const [checkedKey, setCheckedKey] = useState('');
   const [checking, setChecking] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
 
-  // Load the existing review (if any) whenever the employee or month changes.
   useEffect(() => {
     setScores(existing ? { output_quality: existing.output_quality, attendance: existing.attendance, teamwork: existing.teamwork } : EMPTY);
     setComment(existing?.comment || '');
     setCheck(null);
     setCheckedKey('');
-  }, [employee.id, month, existing?.id, existing?.updated_at]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [employee.id, month, existing?.id, existing?.updated_at]);
 
   useEffect(() => setMessage(null), [employee.id, month]);
 
@@ -68,15 +67,13 @@ export default function ReviewForm({ employee, month, onMonthChange, existing, o
     }
   }
 
-  // Submitting runs the coach first. If it raises concerns, the manager sees them
-  // and can fix the review or submit anyway. A failed check never blocks saving.
   async function submit(e) {
     e.preventDefault();
     if (!complete) {
       setMessage({ type: 'error', text: 'Score all three areas and write a comment of at least a sentence.' });
       return;
     }
-    if (checkIsCurrent && check.verdict !== 'ready') return save(); // "Submit anyway"
+    if (checkIsCurrent && check.verdict !== 'ready') return save();
     const result = checkIsCurrent ? check : await runCheck();
     if (!result || result.verdict === 'ready') return save();
     setMessage({ type: 'warn', text: 'The AI coach found something worth a look. Review the notes, then edit or submit anyway.' });

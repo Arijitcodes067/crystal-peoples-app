@@ -3,7 +3,6 @@ import { json, fail, requireUser, serverError } from '@/lib/http';
 import { DIMENSIONS } from '@/lib/scores';
 import { isValidMonthKey, currentMonth } from '@/lib/months';
 
-// GET: an employee's own reviews (managers may pass ?employeeId=).
 export async function GET(req) {
   const { session, response } = await requireUser();
   if (response) return response;
@@ -24,7 +23,6 @@ export async function GET(req) {
   }
 }
 
-// POST: manager creates or updates the review for one employee and month.
 export async function POST(req) {
   const { session, response } = await requireUser('manager');
   if (response) return response;

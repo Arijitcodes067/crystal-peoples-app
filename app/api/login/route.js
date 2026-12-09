@@ -2,7 +2,6 @@ import { db } from '@/lib/db';
 import { setSession } from '@/lib/session';
 import { json, fail, serverError } from '@/lib/http';
 
-// Hardcoded demo login: every seeded user shares one demo password.
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'crystal123';
 
 export async function POST(req) {

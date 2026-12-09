@@ -5,7 +5,6 @@ import { monthLabel } from '@/lib/months';
 
 const COLORS = { output_quality: '#2563eb', attendance: '#d97706', teamwork: '#0d9488' };
 
-// Small SVG line chart of the three scores over time (oldest on the left).
 export default function TrendChart({ reviews, limit = 6 }) {
   const data = [...reviews].sort((a, b) => a.review_month.localeCompare(b.review_month)).slice(-limit);
   if (data.length < 2) return null;
@@ -29,7 +28,6 @@ export default function TrendChart({ reviews, limit = 6 }) {
           </text>
         ))}
         {DIMENSIONS.map((d, di) => {
-          // Nudge overlapping lines apart a little so all three stay visible.
           const off = (di - 1) * 2.5;
           const pts = data.map((r, i) => `${x(i)},${y(r[d.key]) + off}`).join(' ');
           return (

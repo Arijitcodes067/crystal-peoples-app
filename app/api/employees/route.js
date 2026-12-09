@@ -1,7 +1,6 @@
 import { db, REVIEW_COLUMNS } from '@/lib/db';
 import { json, requireUser, serverError } from '@/lib/http';
 
-// Manager only: the team plus every review, for the dashboard.
 export async function GET() {
   const { response } = await requireUser('manager');
   if (response) return response;

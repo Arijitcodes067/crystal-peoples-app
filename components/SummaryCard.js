@@ -3,7 +3,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { api } from '@/lib/client';
 
-// AI trend summary for one employee. `version` changes when a review is saved, to refetch.
 export default function SummaryCard({ employeeId, version = 0, audience = 'manager' }) {
   const [state, setState] = useState({ loading: true });
 
