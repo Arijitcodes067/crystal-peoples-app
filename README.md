@@ -1,4 +1,4 @@
-# Crystal People (Prototype)
+# Crystal People App
 
 Monthly performance check-ins for a 20-person team. Managers score each employee from 1 to 5 on
 **Output Quality**, **Attendance** and **Teamwork** and write a comment. Employees see their score history
